@@ -1,0 +1,19 @@
+# Core (tested with Python 3.10-3.13). On Windows run setup.ps1, which installs the right PyTorch build first.
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.57.1
+huggingface_hub>=0.34,<1.0
+safetensors>=0.4
+faster-whisper==1.2.1
+av>=14
+sounddevice>=0.5
+soundfile>=0.13
+numpy>=1.26
+Pillow>=10
+opencv-python-headless>=4.10
+scipy>=1.11
+imageio-ffmpeg>=0.5
+# Web app
+gradio>=5.50,<6
+# Only for scripts/download_demos.py (re-creating demo media)
+pyarrow>=15

@@ -1,0 +1,24 @@
+# Local runtime, downloaded weights and build products
+.venv/
+.models/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+dist/
+*.zip
+
+# Annotation runs, microphone recordings and local settings
+outputs/
+voice-settings.json
+.env
+.env.*
+
+# Optional demo downloads. Keep the source manifests and one starter image.
+/demo_images/*.jpg
+!/demo_images/aquarium_colorful.jpg
+/demo_videos/*.mp4
+/demo_audio/
+
+.DS_Store
+Thumbs.db

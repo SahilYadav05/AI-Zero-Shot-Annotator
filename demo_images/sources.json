@@ -1,0 +1,158 @@
+[
+  {
+    "file": "aquarium_colorful.jpg",
+    "dataset": "Roboflow Aquarium (https://huggingface.co/datasets/Francesco/aquarium-qlnqy)",
+    "license": "CC BY 4.0",
+    "author": "Roboflow / Brad Dwyer",
+    "split": "test",
+    "row": 3,
+    "suggested_prompts": [
+      "orange fish",
+      "white fish",
+      "yellow fish"
+    ],
+    "note": "Reef tank, mixed colours."
+  },
+  {
+    "file": "aquarium_silver_school_blue.jpg",
+    "dataset": "Roboflow Aquarium (https://huggingface.co/datasets/Francesco/aquarium-qlnqy)",
+    "license": "CC BY 4.0",
+    "author": "Roboflow / Brad Dwyer",
+    "split": "test",
+    "row": 19,
+    "suggested_prompts": [
+      "white fish",
+      "two largest fish",
+      "fish"
+    ],
+    "note": "Silver fish under heavy blue light (hard white-fish case)."
+  },
+  {
+    "file": "aquarium_white_fish.jpg",
+    "dataset": "Roboflow Aquarium (https://huggingface.co/datasets/Francesco/aquarium-qlnqy)",
+    "license": "CC BY 4.0",
+    "author": "Roboflow / Brad Dwyer",
+    "split": "test",
+    "row": 22,
+    "suggested_prompts": [
+      "white fish",
+      "fish"
+    ],
+    "note": "Pale fish near rocks."
+  },
+  {
+    "file": "aquarium_white_fish_rock.jpg",
+    "dataset": "Roboflow Aquarium (https://huggingface.co/datasets/Francesco/aquarium-qlnqy)",
+    "license": "CC BY 4.0",
+    "author": "Roboflow / Brad Dwyer",
+    "split": "test",
+    "row": 24,
+    "suggested_prompts": [
+      "white fish",
+      "one white fish"
+    ],
+    "note": "White fish and a white rock."
+  },
+  {
+    "file": "aquarium_yellow_white.jpg",
+    "dataset": "Roboflow Aquarium (https://huggingface.co/datasets/Francesco/aquarium-qlnqy)",
+    "license": "CC BY 4.0",
+    "author": "Roboflow / Brad Dwyer",
+    "split": "test",
+    "row": 42,
+    "suggested_prompts": [
+      "yellow fish",
+      "white fish",
+      "yellow and white fish"
+    ],
+    "note": "Yellow/white fish in blue water."
+  },
+  {
+    "file": "aquarium_tank_many_fish.jpg",
+    "dataset": "Roboflow Aquarium (https://huggingface.co/datasets/Francesco/aquarium-qlnqy)",
+    "license": "CC BY 4.0",
+    "author": "Roboflow / Brad Dwyer",
+    "split": "test",
+    "row": 54,
+    "suggested_prompts": [
+      "fish",
+      "five leftmost fish",
+      "three largest fish"
+    ],
+    "note": "Many fish for counting / quantity prompts."
+  },
+  {
+    "file": "aquarium_school_deep_blue.jpg",
+    "dataset": "Roboflow Aquarium (https://huggingface.co/datasets/Francesco/aquarium-qlnqy)",
+    "license": "CC BY 4.0",
+    "author": "Roboflow / Brad Dwyer",
+    "split": "test",
+    "row": 56,
+    "suggested_prompts": [
+      "fish",
+      "white fish"
+    ],
+    "note": "Very strong blue cast."
+  },
+  {
+    "file": "koi_red_white.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_080/Video_080.mp4",
+    "second": 2.0,
+    "suggested_prompts": [
+      "white fish",
+      "red and white fish",
+      "leftmost fish"
+    ],
+    "note": "Red-and-white koi."
+  },
+  {
+    "file": "koi_orange_white.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_112/Video_112.mp4",
+    "second": 0.5,
+    "suggested_prompts": [
+      "orange fish",
+      "white fish"
+    ],
+    "note": "Koi pond."
+  },
+  {
+    "file": "white_seabream.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_088/Video_088.mp4",
+    "second": 3.0,
+    "suggested_prompts": [
+      "white fish"
+    ],
+    "note": "Underwater, green cast."
+  },
+  {
+    "file": "yellow_fish_school.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_067/Video_067.mp4",
+    "second": 0.5,
+    "suggested_prompts": [
+      "yellow fish",
+      "three leftmost fish"
+    ],
+    "note": "School of yellow fish."
+  },
+  {
+    "file": "highway_cars.jpg",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/assets/tracking_car.mp4",
+    "second": 1.0,
+    "suggested_prompts": [
+      "white car",
+      "two cars",
+      "dark car"
+    ],
+    "note": "Cars on a highway."
+  }
+]

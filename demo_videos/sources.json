@@ -1,0 +1,122 @@
+[
+  {
+    "file": "white_seabream_underwater.mp4",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_088/Video_088.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 10.4,
+    "suggested_prompts": [
+      "white fish",
+      "one white fish",
+      "fish"
+    ],
+    "note": "Pale fish under a strong green/blue underwater colour cast."
+  },
+  {
+    "file": "koi_red_white_aquarium.mp4",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_080/Video_080.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 10,
+    "suggested_prompts": [
+      "white fish",
+      "red and white fish",
+      "two fish",
+      "leftmost fish"
+    ],
+    "note": "Two red-and-white koi in an aquarium."
+  },
+  {
+    "file": "koi_orange_white_pond.mp4",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_112/Video_112.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 10,
+    "suggested_prompts": [
+      "orange fish",
+      "white fish",
+      "orange fish and red container"
+    ],
+    "note": "Orange/white koi and a darker koi."
+  },
+  {
+    "file": "yellow_butterflyfish_school.mp4",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_067/Video_067.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 3.5,
+    "suggested_prompts": [
+      "yellow fish",
+      "five yellow fish",
+      "three leftmost fish"
+    ],
+    "note": "A school of yellow fish in blue water."
+  },
+  {
+    "file": "aquarium_silver_fish.mp4",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_043/Video_043.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 10,
+    "suggested_prompts": [
+      "white fish",
+      "silver fish",
+      "two largest fish"
+    ],
+    "note": "Silver/white batfish in a blue-lit aquarium (portrait)."
+  },
+  {
+    "file": "cars.mp4",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/assets/tracking_car.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 6,
+    "suggested_prompts": [
+      "two cars",
+      "one white car"
+    ],
+    "note": "Highway traffic."
+  },
+  {
+    "file": "zebras.mp4",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/assets/zebra.mp4",
+    "excerpt_start_s": 1.5,
+    "excerpt_duration_s": 6,
+    "suggested_prompts": [
+      "two black and white zebras"
+    ],
+    "note": "Zebras."
+  },
+  {
+    "file": "hippos.mp4",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/assets/hippopotamus.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 6,
+    "suggested_prompts": [
+      "one hippopotamus"
+    ],
+    "note": "Hippopotamus."
+  },
+  {
+    "file": "bedroom.mp4",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/notebooks/videos/bedroom.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 6,
+    "suggested_prompts": [
+      "one person and one white bed"
+    ],
+    "note": "Two object types with occlusion."
+  }
+]

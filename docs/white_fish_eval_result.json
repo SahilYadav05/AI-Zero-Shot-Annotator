@@ -1,0 +1,28 @@
+{
+  "candidates": 69,
+  "white_or_silver_fish": 29,
+  "previous_pixel_rule": {
+    "true_positive": 7,
+    "false_positive": 2,
+    "false_negative": 22,
+    "precision": 0.778,
+    "recall": 0.241,
+    "f1": 0.368
+  },
+  "new_rule_without_clip": {
+    "true_positive": 25,
+    "false_positive": 13,
+    "false_negative": 4,
+    "precision": 0.658,
+    "recall": 0.862,
+    "f1": 0.746
+  },
+  "new_rule_with_clip": {
+    "true_positive": 26,
+    "false_positive": 14,
+    "false_negative": 3,
+    "precision": 0.65,
+    "recall": 0.897,
+    "f1": 0.754
+  }
+}
