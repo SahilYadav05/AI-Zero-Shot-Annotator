@@ -1,0 +1,204 @@
+{
+ "description": "Colour words for the fish masks of white_fish_eval_set.json (same index), as a person would name the fish (true colour, not the water-tinted look). Labelled by Claude from crops; excluded items are not a single fish or could not be judged.",
+ "labels": {
+  "0": [
+   "white",
+   "silver"
+  ],
+  "1": [
+   "white",
+   "silver"
+  ],
+  "3": [
+   "white",
+   "silver"
+  ],
+  "4": [
+   "white",
+   "silver"
+  ],
+  "5": [
+   "white",
+   "silver"
+  ],
+  "6": [
+   "white",
+   "silver"
+  ],
+  "7": [
+   "white",
+   "silver"
+  ],
+  "8": [
+   "white",
+   "silver"
+  ],
+  "9": [
+   "white",
+   "silver"
+  ],
+  "10": [
+   "white",
+   "silver"
+  ],
+  "11": [
+   "white",
+   "silver"
+  ],
+  "12": [
+   "white",
+   "silver"
+  ],
+  "13": [
+   "white",
+   "silver"
+  ],
+  "15": [
+   "white",
+   "silver"
+  ],
+  "16": [
+   "white",
+   "silver"
+  ],
+  "17": [
+   "white",
+   "silver"
+  ],
+  "18": [
+   "white",
+   "silver"
+  ],
+  "20": [
+   "white",
+   "silver"
+  ],
+  "22": [
+   "yellow",
+   "white"
+  ],
+  "24": [
+   "white",
+   "gray"
+  ],
+  "25": [
+   "orange"
+  ],
+  "28": [
+   "yellow",
+   "orange"
+  ],
+  "30": [
+   "yellow"
+  ],
+  "31": [
+   "white",
+   "silver"
+  ],
+  "35": [
+   "red",
+   "white"
+  ],
+  "36": [
+   "red",
+   "white"
+  ],
+  "37": [
+   "white"
+  ],
+  "38": [
+   "white",
+   "silver"
+  ],
+  "39": [
+   "orange"
+  ],
+  "40": [
+   "black",
+   "white"
+  ],
+  "41": [
+   "orange"
+  ],
+  "44": [
+   "black",
+   "white"
+  ],
+  "46": [
+   "yellow"
+  ],
+  "49": [
+   "orange"
+  ],
+  "51": [
+   "white",
+   "orange"
+  ],
+  "52": [
+   "black"
+  ],
+  "53": [
+   "yellow"
+  ],
+  "54": [
+   "yellow"
+  ],
+  "55": [
+   "yellow"
+  ],
+  "56": [
+   "yellow"
+  ],
+  "57": [
+   "yellow"
+  ],
+  "58": [
+   "yellow"
+  ],
+  "59": [
+   "yellow"
+  ],
+  "60": [
+   "yellow"
+  ],
+  "61": [
+   "yellow"
+  ],
+  "62": [
+   "yellow"
+  ],
+  "63": [
+   "yellow"
+  ],
+  "64": [
+   "yellow"
+  ],
+  "67": [
+   "yellow"
+  ],
+  "68": [
+   "yellow"
+  ]
+ },
+ "excluded": [
+  2,
+  14,
+  19,
+  21,
+  23,
+  26,
+  27,
+  29,
+  32,
+  33,
+  34,
+  42,
+  43,
+  45,
+  47,
+  48,
+  50,
+  65,
+  66
+ ]
+}

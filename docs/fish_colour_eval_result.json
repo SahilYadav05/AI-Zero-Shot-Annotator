@@ -1,0 +1,366 @@
+{
+ "split": {
+  "aquarium_colorful.jpg": "dev",
+  "aquarium_silver_school_blue.jpg": "test",
+  "aquarium_white_fish.jpg": "dev",
+  "aquarium_white_fish_rock.jpg": "test",
+  "aquarium_yellow_white.jpg": "dev",
+  "koi_orange_white.jpg": "test",
+  "koi_red_white.jpg": "dev",
+  "white_seabream.jpg": "test",
+  "yellow_fish_school.jpg": "dev"
+ },
+ "chosen_on_dev": "gray-world (current)",
+ "results": {
+  "gray-world (current)": {
+   "dev": {
+    "macro_f1": 0.531,
+    "micro_f1": 0.659,
+    "tp": 29,
+    "fp": 20,
+    "fn": 10,
+    "per_colour": {
+     "white": [
+      9,
+      3,
+      3
+     ],
+     "yellow": [
+      14,
+      2,
+      4
+     ],
+     "orange": [
+      5,
+      14,
+      0
+     ],
+     "red": [
+      1,
+      0,
+      1
+     ],
+     "black": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "test": {
+    "macro_f1": 0.556,
+    "micro_f1": 0.872,
+    "tp": 17,
+    "fp": 4,
+    "fn": 1,
+    "per_colour": {
+     "white": [
+      16,
+      0,
+      0
+     ],
+     "yellow": [
+      0,
+      1,
+      0
+     ],
+     "orange": [
+      1,
+      1,
+      0
+     ],
+     "red": [
+      0,
+      1,
+      0
+     ],
+     "black": [
+      0,
+      1,
+      1
+     ]
+    }
+   }
+  },
+  "backscatter only": {
+   "dev": {
+    "macro_f1": 0.526,
+    "micro_f1": 0.637,
+    "tp": 29,
+    "fp": 23,
+    "fn": 10,
+    "per_colour": {
+     "white": [
+      9,
+      3,
+      3
+     ],
+     "yellow": [
+      14,
+      4,
+      4
+     ],
+     "orange": [
+      5,
+      13,
+      0
+     ],
+     "red": [
+      1,
+      0,
+      1
+     ],
+     "black": [
+      0,
+      3,
+      2
+     ]
+    }
+   },
+   "test": {
+    "macro_f1": 0.59,
+    "micro_f1": 0.688,
+    "tp": 11,
+    "fp": 3,
+    "fn": 7,
+    "per_colour": {
+     "white": [
+      10,
+      0,
+      6
+     ],
+     "yellow": [
+      0,
+      0,
+      0
+     ],
+     "orange": [
+      1,
+      0,
+      0
+     ],
+     "red": [
+      0,
+      1,
+      0
+     ],
+     "black": [
+      0,
+      2,
+      1
+     ]
+    }
+   }
+  },
+  "restore, near 0.0": {
+   "dev": {
+    "macro_f1": 0.475,
+    "micro_f1": 0.478,
+    "tp": 16,
+    "fp": 12,
+    "fn": 23,
+    "per_colour": {
+     "white": [
+      7,
+      3,
+      5
+     ],
+     "yellow": [
+      3,
+      4,
+      15
+     ],
+     "orange": [
+      5,
+      2,
+      0
+     ],
+     "red": [
+      1,
+      0,
+      1
+     ],
+     "black": [
+      0,
+      3,
+      2
+     ]
+    }
+   },
+   "test": {
+    "macro_f1": 0.444,
+    "micro_f1": 0.545,
+    "tp": 9,
+    "fp": 6,
+    "fn": 9,
+    "per_colour": {
+     "white": [
+      8,
+      0,
+      8
+     ],
+     "yellow": [
+      0,
+      0,
+      0
+     ],
+     "orange": [
+      1,
+      1,
+      0
+     ],
+     "red": [
+      0,
+      2,
+      0
+     ],
+     "black": [
+      0,
+      3,
+      1
+     ]
+    }
+   }
+  },
+  "restore, near 0.5": {
+   "dev": {
+    "macro_f1": 0.429,
+    "micro_f1": 0.37,
+    "tp": 15,
+    "fp": 27,
+    "fn": 24,
+    "per_colour": {
+     "white": [
+      6,
+      3,
+      6
+     ],
+     "yellow": [
+      3,
+      4,
+      15
+     ],
+     "orange": [
+      5,
+      2,
+      0
+     ],
+     "red": [
+      1,
+      1,
+      1
+     ],
+     "black": [
+      0,
+      17,
+      2
+     ]
+    }
+   },
+   "test": {
+    "macro_f1": 0.556,
+    "micro_f1": 0.529,
+    "tp": 9,
+    "fp": 7,
+    "fn": 9,
+    "per_colour": {
+     "white": [
+      8,
+      0,
+      8
+     ],
+     "yellow": [
+      0,
+      0,
+      0
+     ],
+     "orange": [
+      1,
+      0,
+      0
+     ],
+     "red": [
+      0,
+      1,
+      0
+     ],
+     "black": [
+      0,
+      6,
+      1
+     ]
+    }
+   }
+  },
+  "restore, near 0.8": {
+   "dev": {
+    "macro_f1": 0.465,
+    "micro_f1": 0.389,
+    "tp": 14,
+    "fp": 19,
+    "fn": 25,
+    "per_colour": {
+     "white": [
+      7,
+      1,
+      5
+     ],
+     "yellow": [
+      2,
+      4,
+      16
+     ],
+     "orange": [
+      3,
+      1,
+      2
+     ],
+     "red": [
+      1,
+      0,
+      1
+     ],
+     "black": [
+      1,
+      13,
+      1
+     ]
+    }
+   },
+   "test": {
+    "macro_f1": 0.485,
+    "micro_f1": 0.353,
+    "tp": 6,
+    "fp": 10,
+    "fn": 12,
+    "per_colour": {
+     "white": [
+      5,
+      1,
+      11
+     ],
+     "yellow": [
+      0,
+      2,
+      0
+     ],
+     "orange": [
+      1,
+      0,
+      0
+     ],
+     "red": [
+      0,
+      0,
+      0
+     ],
+     "black": [
+      0,
+      7,
+      1
+     ]
+    }
+   }
+  }
+ }
+}

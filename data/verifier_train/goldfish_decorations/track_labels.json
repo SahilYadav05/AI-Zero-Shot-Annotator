@@ -1,0 +1,91 @@
+{
+ "clip": "goldfish_decorations",
+ "labelled_by": "claude (visual review of track crops)",
+ "note": "rainbow ornament and red ornaments",
+ "tracks": [
+  {
+   "track": 2,
+   "real": 1,
+   "noun": "fish",
+   "frames": 68,
+   "features": {
+    "frames": 68,
+    "length_fraction": 0.9066666666666666,
+    "det_mean": 0.41556,
+    "det_max": 0.5131,
+    "det_hit_rate": 0.7142857142857143,
+    "clip_masked": 0.23728369367006508,
+    "clip_boxed": 0.416346977930516,
+    "clip_min": 1.1506838745845016e-05,
+    "motion": 0.047287661196913244,
+    "motion_p90": 0.17681431557715754,
+    "area_cv": 0.5486525277134511,
+    "local_motion": 0.01687261275947094,
+    "local_motion_p90": 0.06223445758223533,
+    "area_cv_inside": 0.5486525277134511,
+    "inside_fraction": 1.0,
+    "log_area": -4.407344442658172,
+    "object_score": 0.8866,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 1,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.4295,
+    "det_max": 0.5479,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.0004328376398916589,
+    "clip_boxed": 0.0005890957181691192,
+    "clip_min": 0.0001273689413210377,
+    "motion": 0.007192158568398035,
+    "motion_p90": 0.01362969265657689,
+    "area_cv": 0.010371985350750661,
+    "local_motion": 0.001268307736609131,
+    "local_motion_p90": 0.0024678003042936324,
+    "area_cv_inside": 0.010371985350750661,
+    "inside_fraction": 1.0,
+    "log_area": -3.939301423611823,
+    "object_score": 0.0213,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 3,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.34270000000000006,
+    "det_max": 0.3868,
+    "det_hit_rate": 0.7142857142857143,
+    "clip_masked": 4.3070951960544335e-05,
+    "clip_boxed": 0.017808065545978025,
+    "clip_min": 3.0345872801262885e-06,
+    "motion": 0.011567100642207485,
+    "motion_p90": 0.023916730958469162,
+    "area_cv": 0.03268046181026228,
+    "local_motion": 0.008761965669691563,
+    "local_motion_p90": 0.025619718059897427,
+    "area_cv_inside": 0.03268046181026228,
+    "inside_fraction": 1.0,
+    "log_area": -3.7343418281906935,
+    "object_score": 0.0122,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  }
+ ]
+}

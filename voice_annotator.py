@@ -116,7 +116,6 @@ def doctor():
     if missing:
         print('Install the requirements first:  pip install -r requirements.txt')
         return 1
-    import shutil
     import torch
     print(f'PyTorch {torch.__version__}; CUDA available: {torch.cuda.is_available()}'
           + (f' ({torch.cuda.get_device_name(0)})' if torch.cuda.is_available() else ''))

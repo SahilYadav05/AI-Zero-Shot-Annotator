@@ -13,7 +13,10 @@ Pillow>=10
 opencv-python-headless>=4.10
 scipy>=1.11
 imageio-ffmpeg>=0.5
-# Web app
+# Web app (Gradio interface) and the live demo website (web/server.py)
 gradio>=5.50,<6
+fastapi>=0.115
+uvicorn>=0.30
+python-multipart>=0.0.9
 # Only for scripts/download_demos.py (re-creating demo media)
 pyarrow>=15

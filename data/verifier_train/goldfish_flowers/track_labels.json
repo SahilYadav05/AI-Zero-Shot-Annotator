@@ -1,0 +1,259 @@
+{
+ "clip": "goldfish_flowers",
+ "labelled_by": "claude (visual review of track crops)",
+ "note": "lotus flower, dark stones, aerator dome",
+ "tracks": [
+  {
+   "track": 2,
+   "real": 1,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.538775,
+    "det_max": 0.6504,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.21574384218547493,
+    "clip_boxed": 0.5425431039184332,
+    "clip_min": 0.01561764907091856,
+    "motion": 0.05327298352521126,
+    "motion_p90": 0.09757796922137611,
+    "area_cv": 0.1974920768152285,
+    "local_motion": 0.016165779903531075,
+    "local_motion_p90": 0.03321350775659085,
+    "area_cv_inside": 0.18129800821825548,
+    "inside_fraction": 0.3466666666666667,
+    "log_area": -5.515498788459484,
+    "object_score": 0.9495,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 3,
+   "real": 1,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.42135,
+    "det_max": 0.5271,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.13196245033759624,
+    "clip_boxed": 0.3342612599954009,
+    "clip_min": 0.006388002075254917,
+    "motion": 0.08731770491706004,
+    "motion_p90": 0.2796054453352602,
+    "area_cv": 0.30282537078216776,
+    "local_motion": 0.02544215228408575,
+    "local_motion_p90": 0.05413596406579018,
+    "area_cv_inside": 0.30282537078216776,
+    "inside_fraction": 1.0,
+    "log_area": -4.836594455789778,
+    "object_score": 0.8889,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 4,
+   "real": 1,
+   "noun": "fish",
+   "frames": 71,
+   "features": {
+    "frames": 71,
+    "length_fraction": 0.9466666666666667,
+    "det_mean": 0.37271666666666664,
+    "det_max": 0.5041,
+    "det_hit_rate": 0.75,
+    "clip_masked": 0.23457766335923225,
+    "clip_boxed": 0.35031112749129534,
+    "clip_min": 0.004422304220497608,
+    "motion": 0.05655963990963668,
+    "motion_p90": 0.13620100228787438,
+    "area_cv": 0.1878480892688373,
+    "local_motion": 0.039687810465693474,
+    "local_motion_p90": 0.08345431089401245,
+    "area_cv_inside": 0.1878480892688373,
+    "inside_fraction": 1.0,
+    "log_area": -5.042085351225998,
+    "object_score": 0.5464,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 5,
+   "real": 1,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.2942,
+    "det_max": 0.3068,
+    "det_hit_rate": 0.25,
+    "clip_masked": 0.0315195440343814,
+    "clip_boxed": 0.11874117297702469,
+    "clip_min": 0.001119485474191606,
+    "motion": 0.06004503255774898,
+    "motion_p90": 0.23458925173579562,
+    "area_cv": 0.41830058216456234,
+    "local_motion": 0.023532514460384846,
+    "local_motion_p90": 0.08166503906250003,
+    "area_cv_inside": 0.41830058216456234,
+    "inside_fraction": 1.0,
+    "log_area": -4.627209108225183,
+    "object_score": 0.1546,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 6,
+   "real": 1,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.3136666666666667,
+    "det_max": 0.3501,
+    "det_hit_rate": 0.75,
+    "clip_masked": 0.2431637944355316,
+    "clip_boxed": 0.06150862228241749,
+    "clip_min": 0.0003651660808827728,
+    "motion": 0.0655021361620634,
+    "motion_p90": 0.13950329389416607,
+    "area_cv": 0.2655591954252912,
+    "local_motion": 0.024528111331164837,
+    "local_motion_p90": 0.04914149232208729,
+    "area_cv_inside": 0.2655591954252912,
+    "inside_fraction": 1.0,
+    "log_area": -4.496516487702424,
+    "object_score": 0.3499,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 1,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.360925,
+    "det_max": 0.4561,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.0029694269614992663,
+    "clip_boxed": 0.0023622224980499595,
+    "clip_min": 0.00033152452670037746,
+    "motion": 0.004706137250978125,
+    "motion_p90": 0.01164509864220306,
+    "area_cv": 0.013575079089766812,
+    "local_motion": 0.0005920733092352748,
+    "local_motion_p90": 0.0015866321511566646,
+    "area_cv_inside": 0.013626077112329016,
+    "inside_fraction": 0.6133333333333333,
+    "log_area": -4.375566067670937,
+    "object_score": 0.0092,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 7,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.30010000000000003,
+    "det_max": 0.3168,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.4259718172252178,
+    "clip_boxed": 0.10399949064594693,
+    "clip_min": 0.003193061100319028,
+    "motion": 0.030128718003430456,
+    "motion_p90": 0.06344408252957667,
+    "area_cv": 0.038437611632760195,
+    "local_motion": 0.009350822307169437,
+    "local_motion_p90": 0.015515796095132829,
+    "area_cv_inside": 0.038437611632760195,
+    "inside_fraction": 1.0,
+    "log_area": -3.9566983830663056,
+    "object_score": 0.0277,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 8,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.3954,
+    "det_max": 0.3954,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.02848949487201935,
+    "clip_boxed": 0.007672660145544796,
+    "clip_min": 6.775911970180459e-06,
+    "motion": 0.04912916041899949,
+    "motion_p90": 0.09290756875434175,
+    "area_cv": 0.08533106641531911,
+    "local_motion": 0.017269909381866455,
+    "local_motion_p90": 0.04399845823645593,
+    "area_cv_inside": 0.08533106641531911,
+    "inside_fraction": 1.0,
+    "log_area": -5.283763298848392,
+    "object_score": 0.1229,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 9,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.3411,
+    "det_max": 0.3411,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.6448854319751263,
+    "clip_boxed": 0.08971989434212446,
+    "clip_min": 0.020212333649396896,
+    "motion": 0.009316542071323326,
+    "motion_p90": 0.01791536425267697,
+    "area_cv": 0.01528211739576294,
+    "local_motion": 0.0007137167267501354,
+    "local_motion_p90": 0.0013365766266360882,
+    "area_cv_inside": 0.01528211739576294,
+    "inside_fraction": 1.0,
+    "log_area": -2.7953457093623975,
+    "object_score": 0.0136,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  }
+ ]
+}

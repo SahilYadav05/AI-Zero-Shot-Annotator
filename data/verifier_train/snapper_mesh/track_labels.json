@@ -1,0 +1,91 @@
+{
+ "clip": "snapper_mesh",
+ "labelled_by": "claude (visual review of track crops)",
+ "note": "rock, sea urchin/coral, coral in mesh cage; #2 #4 faint, left out",
+ "tracks": [
+  {
+   "track": 1,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.29334000000000005,
+    "det_max": 0.338,
+    "det_hit_rate": 0.625,
+    "clip_masked": 0.00016895290445972933,
+    "clip_boxed": 0.6040738765150309,
+    "clip_min": 6.897818821016699e-05,
+    "motion": 0.013124382646413574,
+    "motion_p90": 0.020298170986637665,
+    "area_cv": 0.010603563732613754,
+    "local_motion": 0.002156206639483571,
+    "local_motion_p90": 0.004779016459360721,
+    "area_cv_inside": 0.010603563732613754,
+    "inside_fraction": 1.0,
+    "log_area": -6.084385607822839,
+    "object_score": 0.0012,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 3,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.37856666666666666,
+    "det_max": 0.3861,
+    "det_hit_rate": 0.6,
+    "clip_masked": 0.037685657531255856,
+    "clip_boxed": 0.15984689071774483,
+    "clip_min": 0.0026645001489669085,
+    "motion": 0.009247323647970592,
+    "motion_p90": 0.01590754396313638,
+    "area_cv": 0.02604727476388768,
+    "local_motion": 0.0017912446637637913,
+    "local_motion_p90": 0.003842277568764985,
+    "area_cv_inside": 0.02604727476388768,
+    "inside_fraction": 1.0,
+    "log_area": -5.5241651883918825,
+    "object_score": 0.0047,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 5,
+   "real": 0,
+   "noun": "fish",
+   "frames": 75,
+   "features": {
+    "frames": 75,
+    "length_fraction": 1.0,
+    "det_mean": 0.26495,
+    "det_max": 0.2761,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.00029135257500456646,
+    "clip_boxed": 0.0898725837469101,
+    "clip_min": 0.0001671677309786901,
+    "motion": 0.0013722211631586902,
+    "motion_p90": 0.011793720972054823,
+    "area_cv": 0.0063676489956512984,
+    "local_motion": 0.0010842191404663026,
+    "local_motion_p90": 0.0024887602543458343,
+    "area_cv_inside": 0.0063676489956512984,
+    "inside_fraction": 1.0,
+    "log_area": -5.610473454085188,
+    "object_score": 0.0004,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  }
+ ]
+}

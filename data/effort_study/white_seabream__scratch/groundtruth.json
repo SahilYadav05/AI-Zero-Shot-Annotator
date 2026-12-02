@@ -1,0 +1,84 @@
+{
+ "name": "white_seabream__scratch",
+ "video": "demo_videos/white_seabream_underwater.mp4",
+ "size": [
+  960,
+  540
+ ],
+ "labelled_every": 10,
+ "status": "draft",
+ "source_run": "white_seabream",
+ "tracks": {},
+ "frames": [
+  {
+   "source_frame": 0,
+   "objects": []
+  },
+  {
+   "source_frame": 10,
+   "objects": []
+  },
+  {
+   "source_frame": 20,
+   "objects": []
+  },
+  {
+   "source_frame": 30,
+   "objects": []
+  },
+  {
+   "source_frame": 40,
+   "objects": []
+  },
+  {
+   "source_frame": 50,
+   "objects": []
+  },
+  {
+   "source_frame": 60,
+   "objects": []
+  },
+  {
+   "source_frame": 70,
+   "objects": []
+  },
+  {
+   "source_frame": 80,
+   "objects": []
+  },
+  {
+   "source_frame": 90,
+   "objects": []
+  },
+  {
+   "source_frame": 100,
+   "objects": []
+  },
+  {
+   "source_frame": 110,
+   "objects": []
+  },
+  {
+   "source_frame": 120,
+   "objects": []
+  },
+  {
+   "source_frame": 130,
+   "objects": []
+  },
+  {
+   "source_frame": 140,
+   "objects": []
+  }
+ ],
+ "prompts": [
+  "fish",
+  "white fish"
+ ],
+ "duration": 5.0,
+ "pre_annotation_prompt": "fish",
+ "condition": "scratch",
+ "study_of": "white_seabream",
+ "review_note": null,
+ "verified_by": null
+}
