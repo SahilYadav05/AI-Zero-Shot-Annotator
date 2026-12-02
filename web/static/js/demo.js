@@ -77,8 +77,7 @@
       const media = state.mode === 'image'
         ? `<img src="${esc(ex.url)}" alt="" loading="lazy">`
         : `<video src="${esc(ex.url)}#t=0.5" muted preload="metadata"></video>`;
-      const badge = ex.showcase ? '<em class="badge" title="Shows the self-correcting second pass">self-correction</em>' : '';
-      return `<button type="button" class="example" data-i="${i}" aria-pressed="false" title="${esc(ex.showcase || ex.note || ex.file)}">${media}${badge}<span>${esc(ex.file.replace(/\.[^.]+$/, '').replace(/_/g, ' '))}</span></button>`;
+      return `<button type="button" class="example" data-i="${i}" aria-pressed="false" title="${esc(ex.note || ex.file)}">${media}<span>${esc(ex.file.replace(/\.[^.]+$/, '').replace(/_/g, ' '))}</span></button>`;
     }).join('');
     box.querySelectorAll('.example').forEach((b) => b.addEventListener('click', () => {
       selectExample(list[+b.dataset.i], b);

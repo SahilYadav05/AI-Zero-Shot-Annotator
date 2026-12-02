@@ -25,9 +25,34 @@ def load_audio(path):
         samples, rate = sf.read(str(path), dtype='float32', always_2d=True)
         samples = samples.mean(axis=1)
     except Exception:
-        from faster_whisper.audio import decode_audio  # handles mp3/m4a/webm via PyAV
-        return decode_audio(str(path), sampling_rate=SAMPLE_RATE).astype(np.float32)
+        return decode_compressed(path)   # webm / ogg from the browser microphone, mp3, m4a
     return resample(samples, rate)
+
+
+def decode_compressed(path):
+    """Decode a compressed audio file to mono float32 at 16 kHz with PyAV.
+
+    faster-whisper's own decode_audio passes av.open(metadata_errors=...), which PyAV 16+ no longer accepts, so
+    every browser recording (webm/opus) failed. This works with PyAV 14-19."""
+    import av
+    chunks = []
+    try:
+        with av.open(str(path), mode='r') as container:
+            stream = next(s for s in container.streams if s.type == 'audio')
+            resampler = av.AudioResampler(format='s16', layout='mono', rate=SAMPLE_RATE)
+            for frame in container.decode(stream):
+                for out in resampler.resample(frame):
+                    chunks.append(out.to_ndarray().reshape(-1))
+            for out in resampler.resample(None):        # flush the resampler
+                chunks.append(out.to_ndarray().reshape(-1))
+    except StopIteration:
+        raise ValueError(f'No audio track in {Path(path).name}')
+    except Exception:
+        from faster_whisper.audio import decode_audio   # older PyAV versions
+        return decode_audio(str(path), sampling_rate=SAMPLE_RATE).astype(np.float32)
+    if not chunks:
+        return np.zeros(0, dtype=np.float32)
+    return (np.concatenate(chunks).astype(np.float32) / 32768.0)
 
 
 def resample(samples, rate):
