@@ -62,6 +62,19 @@ IRREGULAR = {
 # Whisper often merges "<color> fish" into one word ("Redfish", "Whitefish").
 MERGED_COLOR_NOUN = re.compile(r'\b(' + '|'.join([c for c in COLORS if c != 'dark'] + ['grey']) + r')(fish|fishes|car|cars)\b')
 SPEECH_FIXES = [(re.compile(r'\b(?:pieces|peaces|fees|fist|fits|fiche|phish|fush)\b'), 'fish')]
+# Object names whose first word would otherwise be read as a colour, position or filler word
+# ("top hat" is not the topmost hat, "red panda" is not a red panda-bear). Kept as one token while parsing.
+COMPOUND_NOUNS = [
+    'top hat', 'tank top', 'spinning top', 'table top', 'traffic light', 'street light', 'light bulb',
+    'light switch', 'ceiling light', 'light pole', 'left hand', 'right hand', 'left shoe', 'right shoe',
+    'red panda', 'blue jay', 'blue whale', 'black widow', 'green bean', 'black bear', 'brown bear',
+    'white board', 'great white shark', 'white shark', 'red cross', 'orange juice',
+    'center console', 'middle finger', 'dark chocolate',
+]
+COMPOUND_PATTERNS = [(re.compile(r'\b' + name.replace(' ', r'\s+') + r'(s|es)?\b'), name.replace(' ', '_'))
+                     for name in sorted(COMPOUND_NOUNS, key=len, reverse=True)]
+# Filler words that are a real part of an object name once the name has started ("porch light").
+NOUN_TAIL_WORDS = {'light', 'well', 'top'}
 
 
 @dataclass
@@ -118,6 +131,8 @@ def clean_text(text):
     text = re.sub(r'\ba dozen\b', 'twelve', text)
     text = re.sub(r'\b(?:on|to|at|towards?) the (left|right|top|bottom)(?: side)?\b', r'\1', text)
     text = re.sub(r'\b(left|right|top|bottom) most\b', r'\1most', text)
+    for pattern, joined in COMPOUND_PATTERNS:
+        text = pattern.sub(lambda m, joined=joined: joined + (m.group(1) or ''), text)
     text = re.sub(r'\b(?:black|white) and (?:white|black)\b',
                   lambda m: '__bw__' if m.group(0) in ('black and white', 'white and black') else m.group(0), text)
     text = re.sub(r'\s+', ' ', text).strip(' ,')
@@ -180,12 +195,12 @@ def _parse_fragment(fragment, raw):
         if value is not None and noun:
             raise ValueError(f'Could not understand the count "{word}" in "{raw}". '
                              'Separate requests with "and", e.g. "two cars and one fish".')
-        if word in FILLER_WORDS:
+        if word in FILLER_WORDS and not (noun and word in NOUN_TAIL_WORDS):
             continue
         noun.append(word)
     if not noun:
         return None, quantity, colors, both, selection
-    phrase = singular_phrase(' '.join(noun))
+    phrase = singular_phrase(' '.join(noun)).replace('_', ' ')
     if phrase in ('', 'thing', 'object'):
         return None, quantity, colors, both, selection
     deduped = []

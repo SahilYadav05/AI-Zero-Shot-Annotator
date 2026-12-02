@@ -1,0 +1,63 @@
+{
+ "clip": "cornetfish_tank",
+ "labelled_by": "claude (visual review of track crops)",
+ "note": "coral blob; #3 speck and #4 (tank/fish mix) left out",
+ "tracks": [
+  {
+   "track": 1,
+   "real": 1,
+   "noun": "fish",
+   "frames": 7,
+   "features": {
+    "frames": 7,
+    "length_fraction": 0.3333333333333333,
+    "det_mean": 0.3247,
+    "det_max": 0.3247,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.018110035610983947,
+    "clip_boxed": 0.0843481061996759,
+    "clip_min": 0.00015828543109819293,
+    "motion": 0.4672753695016743,
+    "motion_p90": 0.5816717498899053,
+    "area_cv": 0.43553339344754227,
+    "local_motion": 0.030107557773590088,
+    "local_motion_p90": 0.05507714860141277,
+    "area_cv_inside": 0.43553339344754227,
+    "inside_fraction": 0.0,
+    "log_area": -6.947902346995549,
+    "object_score": 0.519,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  },
+  {
+   "track": 2,
+   "real": 0,
+   "noun": "fish",
+   "frames": 12,
+   "features": {
+    "frames": 12,
+    "length_fraction": 0.5714285714285714,
+    "det_mean": 0.2613,
+    "det_max": 0.2613,
+    "det_hit_rate": 1.0,
+    "clip_masked": 0.007922695571323857,
+    "clip_boxed": 0.07191426946155843,
+    "clip_min": 0.0004572322650346905,
+    "motion": 0.09235690017624337,
+    "motion_p90": 0.3102950260310115,
+    "area_cv": 0.10045078306023335,
+    "local_motion": 0.008562615141272545,
+    "local_motion_p90": 0.01769735850393772,
+    "area_cv_inside": 0.10045078306023335,
+    "inside_fraction": 1.0,
+    "log_area": -5.948053314965846,
+    "object_score": 0.0157,
+    "color_votes": {
+     "fish": 1.0
+    }
+   }
+  }
+ ]
+}

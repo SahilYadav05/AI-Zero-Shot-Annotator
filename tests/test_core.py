@@ -61,6 +61,17 @@ class PromptParsing(unittest.TestCase):
         self.assertEqual(labels('one white car and two dark cars'),
                          [('white car', 1, 'confidence'), ('dark car', 2, 'confidence')])
 
+    def test_compound_object_names(self):
+        self.assertEqual(labels('traffic light'), [('traffic light', None, 'confidence')])
+        self.assertEqual(labels('two traffic lights'), [('traffic light', 2, 'confidence')])
+        self.assertEqual(labels('a top hat'), [('top hat', 1, 'confidence')])
+        self.assertEqual(labels('the top fish'), [('fish', 1, 'topmost')])
+        self.assertEqual(labels('porch light'), [('porch light', None, 'confidence')])
+        self.assertEqual(labels('two red pandas and a blue jay'),
+                         [('red panda', 2, 'confidence'), ('blue jay', 1, 'confidence')])
+        self.assertEqual(parse_commands('red panda')[0].colors, [])
+        self.assertEqual(labels('two light blue cars'), [('blue car', 2, 'confidence')])
+
     def test_errors(self):
         for text in ['', 'fish except red fish', 'orange', 'two']:
             with self.assertRaises(ValueError, msg=text):
@@ -117,6 +128,37 @@ class Colour(unittest.TestCase):
         rgb, mask = self.scene((150, 150, 150), (30, 30, 60))
         self.assertTrue(self.decide('dark car', rgb, mask))
         self.assertFalse(self.decide('white car', rgb, mask))
+
+    @staticmethod
+    def clip_ranks(raw, balanced=None):
+        return {'raw': {}, 'balanced': {}, 'raw_rank': raw, 'balanced_rank': balanced or raw}
+
+    def test_red_and_white_koi_is_a_red_fish(self):
+        # Mostly white body with saturated red patches: fewer red pixels than the 25 % pixel test needs.
+        rgb, mask = self.scene((60, 70, 60), (235, 235, 235))
+        rgb[20:50, 20:30] = (200, 30, 30)
+        clip = self.clip_ranks(['white', 'red', 'silver'])
+        self.assertTrue(self.decide('red fish', rgb, mask, clip))
+        self.assertFalse(self.decide('blue fish', rgb, mask, clip))
+
+    def test_faint_tint_is_not_an_accent(self):
+        # A light gray car with a faint blue tint is not a blue car.
+        rgb, mask = self.scene((120, 120, 120), (190, 195, 215))
+        self.assertFalse(self.decide('blue car', rgb, mask, self.clip_ranks(['gray', 'silver', 'white'])))
+
+    def test_clip_overrules_pixels_for_a_different_colour(self):
+        # Brown coral has many "orange" pixels, but CLIP clearly sees brown.
+        rgb, mask = self.scene((110, 110, 110), (150, 85, 40))
+        self.assertTrue(self.decide('orange fish', rgb, mask, self.clip_ranks(['orange', 'brown', 'red'])))
+        self.assertFalse(self.decide('orange fish', rgb, mask, self.clip_ranks(['brown', 'pink', 'purple'])))
+
+    def test_water_does_not_make_fish_blue(self):
+        # A yellow fish under strong blue water: raw pixels and the raw CLIP crop say blue.
+        rgb, mask = self.scene((110, 110, 110), (230, 220, 150), cast=(0.2, 0.5, 1.0))
+        clip = {'raw': {'blue': 0.95}, 'balanced': {'yellow': 0.8}, 'raw_rank': ['blue', 'green', 'silver'],
+                'balanced_rank': ['yellow', 'orange', 'green']}
+        self.assertFalse(self.decide('blue fish', rgb, mask, clip))
+        self.assertFalse(self.decide('red fish', rgb, mask, clip))
 
     def test_balance_neutralises_cast(self):
         rgb = np.zeros((10, 10, 3), np.uint8)

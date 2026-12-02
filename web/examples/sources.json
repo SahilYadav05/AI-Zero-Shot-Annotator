@@ -1,0 +1,151 @@
+[
+  {
+    "file": "fancy_goldfish.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "MUOT test/Video_484",
+    "frame": 2191,
+    "suggested_prompts": [
+      "one orange fish and two white fish",
+      "one orange fish and one blue fish",
+      "goldfish"
+    ],
+    "note": "Fancy goldfish: orange, white and blue."
+  },
+  {
+    "file": "clownfish.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "MUOT test/Video_375",
+    "frame": 388,
+    "suggested_prompts": [
+      "clownfish",
+      "the largest clownfish"
+    ],
+    "note": "Two clownfish, close up."
+  },
+  {
+    "file": "parrot_cichlids.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "MUOT test/Video_162",
+    "frame": 922,
+    "suggested_prompts": [
+      "parrot cichlid",
+      "two largest fish",
+      "the leftmost fish"
+    ],
+    "note": "Parrot cichlids in a dark tank."
+  },
+  {
+    "file": "koi_pond.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "MUOT test/Video_127",
+    "frame": 133,
+    "suggested_prompts": [
+      "two orange fish and two white fish",
+      "two leftmost fish",
+      "three white fish"
+    ],
+    "note": "Crowded koi pond."
+  },
+  {
+    "file": "sergeant_majors.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "data/verifier_train/sergeant_net/video.mp4",
+    "frame": 29,
+    "suggested_prompts": [
+      "sergeant major",
+      "three largest fish",
+      "striped fish"
+    ],
+    "note": "Sergeant majors around a net."
+  },
+  {
+    "file": "goldfish_tank.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "MUOT test/Video_364",
+    "frame": 3819,
+    "suggested_prompts": [
+      "goldfish",
+      "two orange fish",
+      "rightmost fish"
+    ],
+    "note": "Planted goldfish tank."
+  },
+  {
+    "file": "clownfish_reef.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "MUOT test/Video_126",
+    "frame": 1196,
+    "suggested_prompts": [
+      "three fish",
+      "clownfish"
+    ],
+    "note": "Clownfish around an anemone on a reef."
+  },
+  {
+    "file": "reef_tank.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "MUOT test/Video_346",
+    "frame": 227,
+    "suggested_prompts": [
+      "fish",
+      "two leftmost fish"
+    ],
+    "note": "Reef aquarium with several species."
+  },
+  {
+    "file": "stingray.jpg",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source": "data/species_eval/bluespotted_ribbontail_ray/video.mp4",
+    "frame": 47,
+    "suggested_prompts": [
+      "stingray"
+    ],
+    "note": "Blue-spotted ray on a reef."
+  },
+  {
+    "file": "zebras.jpg",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "source": "demo_videos/zebras.mp4",
+    "frame": 107,
+    "suggested_prompts": [
+      "two zebras",
+      "zebra",
+      "the largest zebra"
+    ],
+    "note": "Zebras on the savanna."
+  },
+  {
+    "file": "kids_bedroom.jpg",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "source": "demo_videos/bedroom.mp4",
+    "frame": 0,
+    "suggested_prompts": [
+      "child",
+      "the girl in the blue skirt"
+    ],
+    "note": "Two children on a bed."
+  },
+  {
+    "file": "highway.jpg",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "source": "demo_images/highway_cars.jpg",
+    "frame": null,
+    "suggested_prompts": [
+      "three cars",
+      "car"
+    ],
+    "note": "Highway traffic."
+  }
+]

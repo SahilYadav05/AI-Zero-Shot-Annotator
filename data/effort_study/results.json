@@ -1,0 +1,60 @@
+[
+ {
+  "clip": "bedroom",
+  "condition": "prelabelled",
+  "status": "draft",
+  "minutes": 0.0,
+  "actions": 0,
+  "action_types": {},
+  "reference_objects": 44,
+  "seconds_per_object": null,
+  "agreement_f1": 0.8544,
+  "agreement_mask_iou": 1.0,
+  "agreement_idf1": 0.8544,
+  "prelabel_f1": 0.8544,
+  "prelabel_mask_iou": 1.0,
+  "prelabel_idf1": 0.8544
+ },
+ {
+  "clip": "koi_red_white",
+  "condition": "scratch",
+  "status": "draft",
+  "minutes": 0.0,
+  "actions": 0,
+  "action_types": {},
+  "reference_objects": 42,
+  "seconds_per_object": null,
+  "agreement_f1": 0.0,
+  "agreement_mask_iou": 0.0,
+  "agreement_idf1": 0.0
+ },
+ {
+  "clip": "white_seabream",
+  "condition": "scratch",
+  "status": "draft",
+  "minutes": 0.0,
+  "actions": 0,
+  "action_types": {},
+  "reference_objects": 30,
+  "seconds_per_object": null,
+  "agreement_f1": 0.0,
+  "agreement_mask_iou": 0.0,
+  "agreement_idf1": 0.0
+ },
+ {
+  "clip": "zebras",
+  "condition": "prelabelled",
+  "status": "draft",
+  "minutes": 0.0,
+  "actions": 0,
+  "action_types": {},
+  "reference_objects": 92,
+  "seconds_per_object": null,
+  "agreement_f1": 0.9836,
+  "agreement_mask_iou": 0.9903,
+  "agreement_idf1": 0.8962,
+  "prelabel_f1": 0.9836,
+  "prelabel_mask_iou": 0.9903,
+  "prelabel_idf1": 0.8962
+ }
+]

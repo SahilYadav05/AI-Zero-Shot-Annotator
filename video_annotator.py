@@ -44,6 +44,12 @@ def add_video_arguments(result):
                         help='sam2: SAM 2.1 video memory (default). detect: detection on every frame + IoU matching.')
     result.add_argument('--memory-frames', type=int, default=None,
                         help='SAM 2 memory frames per object (default 4 on CPU, 16 on GPU).')
+    result.add_argument('--fp32', action='store_true',
+                        help='Track in full precision on the GPU (default: bfloat16, about 2x faster).')
+    result.add_argument('--self-correct', action='store_true',
+                        help='Two-pass annotation: track all objects of the kind, then correct whole tracks '
+                             '(backward pass, gap filling, overlap and ID repair, track-level object and colour '
+                             'checks). Slower, more accurate; see docs/SELF_CORRECTION.md.')
     result.add_argument('--no-mask-files', action='store_true', help='Skip per-frame mask PNGs (RLE is kept).')
     result.add_argument('--no-frames', action='store_true', help='Skip extracted JPG frames.')
 
@@ -103,15 +109,28 @@ def run(args):
                 engine = Annotator(HUB, args.device, args.offline, args.detector, args.segmenter,
                                    clip=None if args.no_clip else 'base')
                 if args.tracker == 'sam2':
-                    tracker = SamVideoTracker(HUB, engine.device, args.offline, args.segmenter, args.memory_frames)
+                    tracker = SamVideoTracker(HUB, engine.device, args.offline, args.segmenter, args.memory_frames,
+                                              half=False if args.fp32 else None)
             name = time.strftime('%Y%m%d_%H%M%S') + '_' + args.video.stem[:40] + '_' + uuid.uuid4().hex[:4]
-            path, report = annotate_video(
-                args.video, args.output / name, queries, engine, tracker, stride=args.stride, start=args.start,
-                duration=args.duration, max_frames=args.max_frames, max_side=args.max_side,
-                detect_every=args.detect_every, max_tracks=args.max_tracks, save_masks=not args.no_mask_files,
-                save_frames=not args.no_frames, speech=speech_info,
-                detection_options={k: getattr(args, k) for k in
-                                   ['box_threshold', 'text_threshold', 'color_ratio', 'nms_threshold', 'max_objects']})
+            settings = dict(stride=args.stride, start=args.start, duration=args.duration, max_frames=args.max_frames,
+                            max_side=args.max_side, detect_every=args.detect_every, max_tracks=args.max_tracks,
+                            save_masks=not args.no_mask_files, save_frames=not args.no_frames, speech=speech_info,
+                            detection_options={k: getattr(args, k) for k in ['box_threshold', 'text_threshold',
+                                                                              'color_ratio', 'nms_threshold',
+                                                                              'max_objects']})
+            from btp_voice.species import species_of
+            named = [species_of(q) for q in queries if species_of(q)]
+            if named and not args.self_correct:
+                print('[species] ' + ', '.join(f'"{n}" (tracked as {k})' for n, k in named)
+                      + ' -> species check needs self-correction; enabling it.')
+            if args.self_correct or named:
+                from btp_voice.selfcorrect import annotate_video_corrected
+                path, report = annotate_video_corrected(args.video, args.output / name, queries, engine, tracker,
+                                                        **settings)
+                summary = report.get('self_correction', {}).get('summary', {})
+                print('[self-correct] ' + (', '.join(f'{k}: {v}' for k, v in summary.items()) or 'no changes'))
+            else:
+                path, report = annotate_video(args.video, args.output / name, queries, engine, tracker, **settings)
             print(f'[DONE] {report["processed_frames"]} frames, {len(report["tracks"])} tracked object(s), '
                   f'{report["elapsed_seconds"]:.0f}s')
             for track in report['tracks']:

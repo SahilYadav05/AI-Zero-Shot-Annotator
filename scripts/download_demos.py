@@ -32,20 +32,25 @@ GSAM_INFO = {'dataset': 'Grounded-SAM-2 example assets (https://github.com/IDEA-
 # name, source, reference, start, duration, suggested prompts, why it is useful
 VIDEOS = [
     ('white_seabream_underwater.mp4', 'muot', 'test/Video_088/Video_088.mp4', 0, 10.4,
-     ['white fish', 'one white fish', 'fish'], 'Pale fish under a strong green/blue underwater colour cast.'),
+     ['fish', 'white fish', 'one white fish'], 'Pale fish under a strong green/blue underwater colour cast.'),
     ('koi_red_white_aquarium.mp4', 'muot', 'test/Video_080/Video_080.mp4', 0, 10,
-     ['white fish', 'red and white fish', 'two fish', 'leftmost fish'], 'Two red-and-white koi in an aquarium.'),
+     ['red fish', 'white fish', 'two fish', 'leftmost fish'], 'Two red-and-white koi in an aquarium.'),
     ('koi_orange_white_pond.mp4', 'muot', 'test/Video_112/Video_112.mp4', 0, 10,
      ['orange fish', 'white fish', 'orange fish and red container'], 'Orange/white koi and a darker koi.'),
     ('yellow_butterflyfish_school.mp4', 'muot', 'test/Video_067/Video_067.mp4', 0, 3.5,
      ['yellow fish', 'five yellow fish', 'three leftmost fish'], 'A school of yellow fish in blue water.'),
     ('aquarium_silver_fish.mp4', 'muot', 'test/Video_043/Video_043.mp4', 0, 10,
      ['white fish', 'silver fish', 'two largest fish'], 'Silver/white batfish in a blue-lit aquarium (portrait).'),
-    ('cars.mp4', 'url', GSAM + 'assets/tracking_car.mp4', 0, 6, ['two cars', 'one white car'], 'Highway traffic.'),
+    ('parrot_cichlids.mp4', 'muot', 'test/Video_162/Video_162.mp4', 30, 6,
+     ['parrot cichlid', 'clownfish'], 'Parrot cichlids in a dark tank (species check).'),
+    ('cars.mp4', 'url', GSAM + 'assets/tracking_car.mp4', 0, 6, ['red car', 'white car', 'two cars'], 'Highway traffic.'),
     ('zebras.mp4', 'url', GSAM + 'assets/zebra.mp4', 1.5, 6, ['two black and white zebras'], 'Zebras.'),
-    ('hippos.mp4', 'url', GSAM + 'assets/hippopotamus.mp4', 0, 6, ['one hippopotamus'], 'Hippopotamus.'),
-    ('bedroom.mp4', 'url', GSAM + 'notebooks/videos/bedroom.mp4', 0, 6, ['one person and one white bed'],
+    ('bedroom.mp4', 'url', GSAM + 'notebooks/videos/bedroom.mp4', 0, 6, ['bed', 'person'],
      'Two object types with occlusion.'),
+]
+# Evaluation-only clips (not shown as demos): path, source, reference, start, duration
+EVAL_VIDEOS = [
+    ('data/eval/hippos/video.mp4', 'url', GSAM + 'assets/hippopotamus.mp4', 0, 6),
 ]
 # name, source, reference (dataset row index / video + second), prompts, note
 IMAGES = [
@@ -123,7 +128,24 @@ def download_videos(force=False):
                             'suggested_prompts': prompts, 'note': note})
         except Exception as error:
             print(f'[video] skipped {name}: {error}')
+    try:                                       # keep website fields (showcase note, demo length) added by hand
+        extra = {s['file']: {k: v for k, v in s.items() if k in ('showcase', 'demo_seconds', 'demo_stride')}
+                 for s in json.loads((folder / 'sources.json').read_text(encoding='utf-8'))}
+    except (OSError, ValueError):
+        extra = {}
+    sources = [{**s, **extra.get(s['file'], {})} for s in sources]
+    order = [name for name, *_ in VIDEOS]
+    sources.sort(key=lambda s: (not s.get('showcase'), order.index(s['file'])))
     (folder / 'sources.json').write_text(json.dumps(sources, indent=2), encoding='utf-8')
+    for path, kind, ref, start, duration in EVAL_VIDEOS:
+        target = ROOT / path
+        if force or not target.exists():
+            target.parent.mkdir(parents=True, exist_ok=True)
+            print(f'[eval video] {path}')
+            try:
+                cut(hub_file(ref) if kind == 'muot' else url_file(ref), target, start, duration)
+            except Exception as error:
+                print(f'[eval video] skipped {path}: {error}')
 
 
 def download_images(force=False):

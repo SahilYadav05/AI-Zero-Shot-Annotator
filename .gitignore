@@ -22,3 +22,28 @@ voice-settings.json
 
 .DS_Store
 Thumbs.db
+
+# Downloaded public benchmarks and the clips made from them (licence: cite the source, do not redistribute)
+/data/benchmarks/
+/data/eval/fraunhofer_*/
+
+# Verifier training clips (MUOT excerpts, CC BY-NC-ND) and their runs; the track labels are kept
+/data/verifier_train/*/video.mp4
+/data/verifier_train/*/run/
+/data/verifier_train/*/tracks_*.jpg
+
+# Species evaluation clips (MUOT excerpts, CC BY-NC-ND)
+/data/species_eval/*/video.mp4
+/data/species_eval/*/run/
+
+# Website example frames: MUOT-3M ones (CC BY-NC-ND) are re-created by web/make_examples.py
+/web/examples/*.jpg
+!/web/examples/zebras.jpg
+!/web/examples/kids_bedroom.jpg
+!/web/examples/highway.jpg
+
+# Evaluation clips are re-downloaded by scripts/download_demos.py (only the labels are kept)
+/data/eval/*/video.mp4
+
+# Annotated frames for the report and slides: most come from CC BY-NC-ND clips (no derivatives may be shared)
+/docs/figures/

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zero-Shot Annotator · Live demo</title>
+<meta name="description" content="Run the zero-shot annotator on images and video from a typed or spoken prompt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/demo.css?v=4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d6b74'/><path d='M7 20c4-7 9-7 13 0 2-3 3-4 5-4-1 2-1 6 0 8-2 0-3-1-5-4-4 7-9 7-13 0z' fill='white'/></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/"><b>Zero-Shot Annotator</b><span>Live demo</span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme" data-theme-toggle>
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5a6.5 6.5 0 1 0 0 13z" fill="currentColor"/><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="demo">
+  <div class="wrap">
+    <div class="demo-head">
+      <div>
+        <p class="eyebrow">B.Tech project · zero-shot segmentation and tracking</p>
+        <h1>Describe it. Get masks.</h1>
+      </div>
+      <p class="status" id="status" role="status"><span class="dot"></span><span id="status-text">Connecting…</span></p>
+    </div>
+
+    <div class="demo-grid">
+      <!-- ================================================= controls -->
+      <form class="panel controls" id="form" novalidate>
+        <div class="step">
+          <span class="step-num">1</span>
+          <div class="step-body">
+            <div class="seg" role="tablist" aria-label="Input type">
+              <button type="button" role="tab" class="on" aria-selected="true" data-mode="image">Image</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="video">Video</button>
+              <button type="button" role="tab" aria-selected="false" data-mode="live">Live</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-num">2</span>
+          <div class="step-body">
+            <div class="live-only">
+              <p class="field-label">Live source</p>
+              <div class="seg small" id="live-source" role="group" aria-label="Live source">
+                <button type="button" class="on" data-source="camera">Camera</button>
+                <button type="button" data-source="clip">Example video</button>
+              </div>
+              <select id="live-clip" class="live-clip" aria-label="Example video used as the live feed" hidden></select>
+              <label class="check"><input type="checkbox" id="live-sync"> Show the analysed frame, so outlines line up
+                exactly (updates about once a second)</label>
+              <p class="live-note">Frames go to the GPU one at a time; the outlines follow at a few frames per second.
+                The camera needs <span class="mono">localhost</span> or an <span class="mono">https</span> link.</p>
+            </div>
+            <div class="not-live">
+            <p class="field-label" id="examples-label">Choose an example or upload</p>
+            <div class="examples" id="examples" aria-label="Examples"></div>
+            <p class="showcase" id="showcase" hidden></p>
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept="image/*" hidden>
+              <span id="drop-text">Upload your own <span class="muted">— or drop a file here</span></span>
+            </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="step">
+          <span class="step-num">3</span>
+          <div class="step-body">
+            <label class="field-label" for="prompt">What should be annotated?</label>
+            <div class="prompt-box">
+              <textarea id="prompt" rows="2" placeholder="e.g. two white fish · the leftmost car · clownfish" spellcheck="false"></textarea>
+              <button type="button" class="mic" id="mic" aria-label="Record the prompt with your microphone" title="Speak the prompt">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <div class="suggest" id="suggest"></div>
+            <div class="understood" id="understood" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <details class="options">
+          <summary>Options</summary>
+          <div class="opt image-only not-live">
+            <label for="detector">Detector</label>
+            <select id="detector"><option value="tiny">Grounding DINO tiny (fast)</option><option value="base">Grounding DINO base (more accurate)</option></select>
+          </div>
+          <div class="opt image-only">
+            <label for="threshold">Detection threshold <output id="threshold-out" class="mono">0.25</output></label>
+            <input type="range" id="threshold" min="0.1" max="0.6" step="0.01" value="0.25">
+          </div>
+          <div class="opt video-only">
+            <label for="seconds">Seconds to process <output id="seconds-out" class="mono">4</output></label>
+            <input type="range" id="seconds" min="1" max="15" step="1" value="4">
+          </div>
+          <div class="opt video-only">
+            <label for="stride">Use every Nth frame <output id="stride-out" class="mono">2</output></label>
+            <input type="range" id="stride" min="1" max="6" step="1" value="2">
+          </div>
+          <label class="check video-only"><input type="checkbox" id="selfcorrect" checked> Self-correction (second pass over whole tracks)</label>
+        </details>
+
+        <button class="btn run not-live" id="run" type="submit">Annotate <span class="kbd">Ctrl ↵</span></button>
+        <button class="btn run live-only" id="live-btn" type="button">Start camera</button>
+        <p class="form-error" id="form-error" role="alert"></p>
+      </form>
+
+      <!-- ================================================= result -->
+      <section class="panel result" id="result" aria-live="polite">
+        <div class="empty" id="empty">
+          <h2>Nothing annotated yet.</h2>
+          <p>Pick an example on the left, keep its suggested prompt or write your own, and press <b>Annotate</b>.
+            Try a colour (“white fish”), a count (“two cars”), a position (“the largest fish”) or, on video, a species
+            (“nurse shark”).</p>
+          <ul class="tips">
+            <li><span class="mono">Images</span> take about 2 s on the GPU (the first run loads the models).</li>
+            <li><span class="mono">Video</span> runs as a background job with live progress.</li>
+            <li><span class="mono">Voice</span>: press the microphone, speak, press it again.</li>
+          </ul>
+        </div>
+
+        <div class="live-stage" id="live" hidden>
+          <div class="viewer-head">
+            <span class="live-state" id="live-state"><span class="dot"></span><span id="live-state-text">Stopped</span>
+              <button type="button" class="linklike" id="live-free" hidden>Stop the other job</button></span>
+            <span class="mono muted" id="live-stats"></span>
+          </div>
+          <div class="stage" id="stage">
+            <video id="live-video" muted playsinline></video>
+            <canvas id="live-canvas" aria-hidden="true"></canvas>
+            <p class="stage-empty" id="stage-empty">Press <b>Start camera</b>, then type what to look for — “pen”, “cup”,
+              “white fish”. You can change the prompt while it runs.</p>
+          </div>
+          <div class="live-objects" id="live-objects" aria-live="polite"></div>
+        </div>
+
+        <div class="progress" id="progress" hidden>
+          <div class="progress-top"><span id="progress-msg">Waiting for the GPU</span><span class="mono" id="progress-time">0 s</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <button type="button" class="btn secondary small cancel-job" id="cancel-job" hidden>Cancel</button>
+        </div>
+
+        <div id="output" hidden>
+          <div class="viewer-head">
+            <div class="seg small" id="view-toggle" hidden>
+              <button type="button" class="on" data-view="annotated">Annotated</button>
+              <button type="button" data-view="input">Original</button>
+            </div>
+            <span class="mono muted" id="meta"></span>
+          </div>
+          <div class="viewer" id="viewer"></div>
+          <div class="result-cols">
+            <div>
+              <h3 class="sub">Understood as</h3>
+              <div id="out-understood"></div>
+              <h3 class="sub" id="objects-title">Objects</h3>
+              <div class="table-wrap"><table class="compact" id="objects"></table></div>
+            </div>
+            <div>
+              <h3 class="sub" id="log-title">Self-correction</h3>
+              <div id="log"></div>
+              <h3 class="sub">Download</h3>
+              <div class="downloads" id="downloads"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>Runs entirely on this computer · nothing is uploaded anywhere else</span>
+    <span><a href="/api/docs">API documentation</a></span>
+  </div>
+</footer>
+<script src="/js/site.js"></script>
+<script src="/js/demo.js?v=5"></script>
+</body>
+</html>

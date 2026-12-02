@@ -137,6 +137,22 @@ class Annotator:
             scores.append(outputs.iou_scores.cpu().numpy().reshape(len(batch), -1)[:, 0])
         return np.concatenate(masks), np.concatenate(scores)
 
+    def segment_points(self, image, points):
+        """One mask from click points [(x, y, positive), ...] - used to draw missed objects by hand."""
+        import torch
+        if not points:
+            return None
+        coords = [[[[float(x), float(y)] for x, y, _ in points]]]
+        labels = [[[1 if positive else 0 for _, _, positive in points]]]
+        inputs = self.sam_processor(images=image, input_points=coords, input_labels=labels,
+                                    return_tensors='pt').to(self.device)
+        single = len(points) == 1        # one click is ambiguous (part vs whole): let SAM offer 3 and pick
+        with torch.inference_mode():
+            outputs = self.sam(**inputs, multimask_output=single)
+        result = self.sam_processor.post_process_masks(outputs.pred_masks.cpu(), inputs['original_sizes'])[0][0]
+        scores = outputs.iou_scores.cpu().numpy().reshape(-1)
+        return result[int(np.argmax(scores)) if single else 0].numpy() > 0
+
     # ------------------------------------------------------------------ CLIP colour verification
     def clip_color_probs(self, scene, mask, box, noun):
         """CLIP zero-shot colour probabilities for the raw and the white-balanced object crop."""
@@ -157,7 +173,8 @@ class Annotator:
             probs = (self.clip.logit_scale.exp() * features @ self._clip_text_cache[noun].T).softmax(-1).cpu().numpy()
         raw = {c: float(p) for c, p in zip(CLIP_PALETTE, probs[0])}
         balanced = {c: float(p) for c, p in zip(CLIP_PALETTE, probs[1])}
-        return {'raw': raw, 'balanced': balanced, 'raw_rank': sorted(raw, key=raw.get, reverse=True)[:3]}
+        return {'raw': raw, 'balanced': balanced, 'raw_rank': sorted(raw, key=raw.get, reverse=True)[:3],
+                'balanced_rank': sorted(balanced, key=balanced.get, reverse=True)[:3]}
 
 
 # ====================================================================== colour heuristics
@@ -180,14 +197,34 @@ def balance(rgb, return_gains=False):
 gray_world = balance   # backwards-compatible name
 
 
+def vivid_warm_share(rgb):
+    """Share of clearly saturated red / orange / yellow pixels (OpenCV HSV: H<35 or H>=168, S and V >= 100)."""
+    import cv2
+    hsv = cv2.cvtColor(np.asarray(rgb), cv2.COLOR_RGB2HSV)
+    h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    return float(((s >= 100) & (v >= 100) & ((h < 35) | (h >= 168))).mean())
+
+
 class SceneColor:
     """Per-image colour statistics shared by every candidate in that image."""
 
-    def __init__(self, rgb):
+    def __init__(self, rgb, restored=None):
+        """restored: an alternative corrected image (e.g. underwater.restore) used instead of the gray-world
+        white balance; the cast strength is still measured on the original image."""
         import cv2
         self.rgb = rgb
         self.balanced, gains = balance(rgb, return_gains=True)
+        if restored is not None:
+            self.balanced = restored
         self.cast_strength = float(gains.max() / gains.min())   # >1.8: strong underwater/aquarium colour cast
+        # Water absorbs red light first, so under a real underwater cast there are almost no vivid red, orange
+        # or yellow pixels. If they are present the light is not tinted: the "cast" is a large blue or green
+        # background (a bright aquarium backdrop), and gray-world balancing would push every fish towards
+        # pink. Then the image is used as it is. (No evaluation clip or image meets this condition.)
+        self.vivid_warm = vivid_warm_share(rgb)
+        self.cast_overridden = restored is None and self.cast_strength > 2.0 and self.vivid_warm >= 0.03
+        if self.cast_overridden:
+            self.balanced, self.cast_strength = np.asarray(rgb).copy(), 1.0
         lab = cv2.cvtColor(self.balanced, cv2.COLOR_RGB2LAB).astype(np.float32)
         self.lightness = lab[..., 0]
         self.chroma = np.hypot(lab[..., 1] - 128, lab[..., 2] - 128)
@@ -212,12 +249,21 @@ class SceneColor:
         raw = _hue_fractions(self.hsv_raw[m], self.bright_raw)
         bal = _hue_fractions(self.hsv_bal[m], self.bright_bal)
         fractions = {c: round(max(raw[c], bal[c]), 4) for c in raw}
+        # Clearly saturated colour patches (white-balanced), as a share of the whole object: the red of a
+        # red-and-white koi, not the faint tint a cast or reflections leave on a white or gray surface.
+        hsv = self.hsv_bal[m]
+        vivid = hsv[(hsv[:, 1] >= 90) & (hsv[:, 2] >= 70)]
+        share = len(vivid) / max(1, len(hsv))
+        saturated = {c: round(v * share, 4) for c, v in _hue_fractions(vivid, 255).items()
+                     if c in CHROMATIC} if len(vivid) else {}
         # Strong casts make colour correction imprecise (yellow can come out orange): neighbouring warm hues.
-        warm = {'yellow': ['yellow', 'orange'], 'orange': ['orange', 'yellow', 'red'], 'red': ['red', 'orange'],
+        # Red stays strict - otherwise every warm-tinted yellow fish in blue water also counts as red.
+        warm = {'yellow': ['yellow', 'orange'], 'orange': ['orange', 'yellow', 'red'], 'red': ['red'],
                 'gold': ['gold']}
         corrected = {c: round(sum(bal[n] for n in names), 4) for c, names in warm.items()} \
             if self.cast_strength > 1.8 else {}
-        return {'fractions': fractions, 'cast_corrected': corrected, 'cast_strength': round(self.cast_strength, 2),
+        return {'fractions': fractions, 'balanced_fractions': {c: round(v, 4) for c, v in bal.items()},
+                'saturated_fractions': saturated, 'cast_corrected': corrected, 'cast_strength': round(self.cast_strength, 2),
                 'delta_lightness': round(float(self.lightness[m].mean()) - self.scene_lightness, 2),
                 'lightness': round(float(self.lightness[m].mean()), 2),
                 'chroma': round(float(self.chroma[m].mean()), 2), 'scene_chroma': round(self.scene_chroma, 2)}
@@ -274,6 +320,56 @@ def masked_crop(image, mask, box, pad=0.12):
     return Image.fromarray(crop.astype(np.uint8))
 
 
+# ====================================================================== category check
+# Grounding DINO always returns the closest-looking things, even when the named object is absent ("human" on a
+# road gives cars). A CLIP check against everyday object names catches that: the requested word must rank among
+# the top CATEGORY_RANK names. The vocabulary is the 80 COCO classes plus common animals, not tuned to any clip.
+COMMON_OBJECTS = [
+    'person', 'bicycle', 'car', 'motorcycle', 'airplane', 'bus', 'train', 'truck', 'boat', 'traffic light',
+    'fire hydrant', 'stop sign', 'parking meter', 'bench', 'bird', 'cat', 'dog', 'horse', 'sheep', 'cow',
+    'elephant', 'bear', 'zebra', 'giraffe', 'backpack', 'umbrella', 'handbag', 'tie', 'suitcase', 'frisbee',
+    'skis', 'snowboard', 'ball', 'kite', 'baseball bat', 'baseball glove', 'skateboard', 'surfboard',
+    'tennis racket', 'bottle', 'wine glass', 'cup', 'fork', 'knife', 'spoon', 'bowl', 'banana', 'apple',
+    'sandwich', 'orange', 'broccoli', 'carrot', 'hot dog', 'pizza', 'donut', 'cake', 'chair', 'couch',
+    'potted plant', 'bed', 'dining table', 'toilet', 'tv', 'laptop', 'mouse', 'remote', 'keyboard', 'cell phone',
+    'microwave', 'oven', 'toaster', 'sink', 'refrigerator', 'book', 'clock', 'vase', 'scissors', 'teddy bear',
+    'hair drier', 'toothbrush', 'fish', 'shark', 'turtle', 'crab', 'jellyfish', 'hippopotamus', 'lion', 'tiger',
+    'monkey', 'deer', 'rock', 'tree', 'building', 'road']
+SAME_THING = [{'person', 'human', 'people', 'man', 'woman', 'child', 'kid', 'boy', 'girl', 'diver', 'swimmer'},
+              {'car', 'vehicle', 'automobile', 'taxi', 'van'}, {'hippopotamus', 'hippo'},
+              {'fish', 'koi', 'goldfish', 'carp', 'seabream', 'clownfish'}, {'couch', 'sofa'},
+              {'cell phone', 'phone', 'mobile phone', 'smartphone'}, {'tv', 'television', 'monitor', 'screen'}]
+CATEGORY_RANK = 5
+CATEGORY_CHECK = False   # experimental, off: it also rejects some real objects (see selfcorrect.DEFAULT_OPTIONS)
+
+
+def category_labels(noun):
+    """The requested word followed by the everyday object names that are not the same thing."""
+    same = next((group for group in SAME_THING if noun in group), {noun})
+    return [noun] + [c for c in COMMON_OBJECTS if c not in same and c != noun]
+
+
+def category_ranks(engine, crops, noun):
+    """Per crop: (rank of the requested word among everyday object names, 1 = first; CLIP's top name)."""
+    import torch
+    if not crops or not getattr(engine, 'clip', None):
+        return []
+    labels = category_labels(noun)
+    cache = engine.__dict__.setdefault('_category_text', {})
+    if noun not in cache:
+        tokens = engine.clip_processor(text=[f'a photo of a {l}' for l in labels], return_tensors='pt',
+                                       padding=True).to(engine.device)
+        with torch.inference_mode():
+            text = engine.clip.get_text_features(**tokens)
+        cache[noun] = text / text.norm(dim=-1, keepdim=True)
+    pixels = engine.clip_processor(images=crops, return_tensors='pt').to(engine.device)
+    with torch.inference_mode():
+        image = engine.clip.get_image_features(**pixels)
+        image = image / image.norm(dim=-1, keepdim=True)
+        probs = (engine.clip.logit_scale.exp() * image @ cache[noun].T).softmax(-1).cpu().numpy()
+    return [(int((row > row[0]).sum()) + 1, labels[int(row.argmax())]) for row in probs]
+
+
 def _clip_value(probs, color, tinted=False):
     if not probs:
         return 0.0
@@ -288,6 +384,45 @@ def _clip_value(probs, color, tinted=False):
     if color == 'dark':
         return probs.get('black', 0)
     return probs.get(color, 0.0)
+
+
+CHROMATIC = ('red', 'orange', 'yellow', 'green', 'blue', 'purple', 'pink', 'brown')
+WATER_CAST = ('blue', 'green')     # colours of the usual underwater / aquarium cast
+# Colours CLIP and people use interchangeably for the same object.
+CLIP_NEIGHBOURS = {'red': ('red', 'pink', 'orange'), 'orange': ('orange', 'gold', 'yellow', 'red'),
+                   'yellow': ('yellow', 'gold', 'orange'), 'gold': ('gold', 'yellow', 'orange', 'brown'),
+                   'pink': ('pink', 'red', 'purple'), 'purple': ('purple', 'pink', 'blue'),
+                   'brown': ('brown', 'orange', 'red', 'gold'), 'blue': ('blue', 'purple'), 'green': ('green',)}
+ACCENT_MIN = 0.04                  # saturated share of the object needed for a colour accent
+
+
+def _clip_tops(clip_probs, tinted, depth=1):
+    """CLIP's leading colours; under a water cast the raw crop's blue/green verdict is just the water."""
+    raw = [c for c in clip_probs.get('raw_rank', [])[:depth] if not (tinted and c in WATER_CAST)]
+    return set(clip_probs.get('balanced_rank', [])[:depth]) | set(raw)
+
+
+def _clip_contradicts(clip_probs, color, tinted):
+    """CLIP's top colour is a different, clearly chromatic colour (a brown coral asked for as orange).
+    Gray/black/white verdicts are not a contradiction: CLIP calls dark navy or dark red objects gray."""
+    allowed = CLIP_NEIGHBOURS.get(color, (color,))
+    return any(top in CHROMATIC and top not in allowed for top in _clip_tops(clip_probs, tinted))
+
+
+def _is_accent(evidence, clip_probs, color, tinted):
+    """A mostly white/gray/black object whose only clear colour is the requested one: a red-and-white koi
+    asked for as "red fish". Needs saturated patches of that colour (not a faint tint), no stronger other
+    colour, and CLIP ranking the colour (or a close neighbour) in its top two."""
+    saturated, bal = evidence.get('saturated_fractions'), evidence.get('balanced_fractions')
+    if not saturated or not bal or color not in CHROMATIC or (tinted and color in WATER_CAST):
+        return False
+    if max(saturated, key=saturated.get) != color or saturated[color] < ACCENT_MIN:
+        return False
+    if bal.get('white', 0) + bal.get('gray', 0) + bal.get('black', 0) < 0.5:
+        return False
+    if clip_probs and not _clip_tops(clip_probs, tinted, depth=2) & set(CLIP_NEIGHBOURS.get(color, (color,))):
+        return False
+    return True
 
 
 def color_decision(query, evidence, clip_probs, ratio):
@@ -313,6 +448,12 @@ def color_decision(query, evidence, clip_probs, ratio):
         clip_value = max(_clip_value(clip_probs.get('raw', {}), color, tinted),
                          _clip_value(clip_probs.get('balanced', {}), color, tinted))
         raw_rank = clip_probs.get('raw_rank', [])
+        if tinted and color in WATER_CAST and 'balanced_fractions' in evidence:
+            # Under blue/green water every object looks blue/green before correction: judge the
+            # cast's own colour on the white-balanced image only.
+            frac = evidence['balanced_fractions'].get(color, 0.0)
+            clip_value = _clip_value(clip_probs.get('balanced', {}), color, tinted)
+            raw_rank = clip_probs.get('balanced_rank', [])
         reasons = []
         if frac >= need:
             # A mostly orange/red object with a few white patches is not a "white fish": for white we also
@@ -345,8 +486,14 @@ def color_decision(query, evidence, clip_probs, ratio):
             top = raw_rank[0] if raw_rank else None
             if (clip_value >= 0.35 or top == color) and frac >= need * 0.3:
                 reasons.append('clip')
+            # Pixel counts alone are not enough when CLIP clearly sees another colour: a brown coral has
+            # many "orange" pixels but CLIP ranks it brown/pink/purple.
+            if reasons == ['pixels'] and clip_probs and _clip_contradicts(clip_probs, color, tinted):
+                reasons.remove('pixels')
             if not reasons and evidence.get('cast_corrected', {}).get(color, 0.0) >= need * 1.5:
                 reasons.append('cast-corrected')
+            if not reasons and not multi and _is_accent(evidence, clip_probs, color, tinted):
+                reasons.append('accent')
         ok = bool(reasons)
         details[color] = {'pixel_fraction': round(frac, 3), 'clip': round(clip_value, 3), 'evidence': reasons,
                           'match': ok}
@@ -468,6 +615,14 @@ def find_candidates(engine, image, query, cache, box_threshold=.25, text_thresho
                for other in unique):
             unique.append(candidate)
     stats['segmented_instances'] = len(unique)
+    # Category check: drop objects CLIP clearly sees as something else (cars asked for as "human").
+    ranks = category_ranks(engine, [masked_crop(image, c['mask'], c['box']) for c in unique],
+                           query.object_name) if CATEGORY_CHECK else []
+    if ranks:
+        for candidate, (rank, top) in zip(unique, ranks):
+            candidate['category_rank'], candidate['category_top'] = rank, top
+        stats['rejected_category'] = sum(1 for c in unique if c['category_rank'] > CATEGORY_RANK)
+        unique = [c for c in unique if c['category_rank'] <= CATEGORY_RANK]
     cache[key] = (unique, stats)
     return unique, stats
 

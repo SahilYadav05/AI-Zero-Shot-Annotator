@@ -7,11 +7,46 @@
     "excerpt_start_s": 0,
     "excerpt_duration_s": 10.4,
     "suggested_prompts": [
+      "fish",
       "white fish",
-      "one white fish",
-      "fish"
+      "one white fish"
     ],
-    "note": "Pale fish under a strong green/blue underwater colour cast."
+    "note": "Pale fish under a strong green/blue underwater colour cast.",
+    "showcase": "Self-correction: of 8 first-pass tracks, 4 rocks/plants that only look like fish are rejected and two IDs of one fish merged (about 1.5 min).",
+    "demo_seconds": 4,
+    "demo_stride": 2
+  },
+  {
+    "file": "parrot_cichlids.mp4",
+    "dataset": "MUOT-3M (https://huggingface.co/datasets/AhsanBB/MUOT_3M-A_3_Million_Frame_Underwater_Object_Tracking_Dataset)",
+    "license": "CC BY-NC-ND 4.0",
+    "source_file": "test/Video_162/Video_162.mp4",
+    "excerpt_start_s": 30,
+    "excerpt_duration_s": 6,
+    "suggested_prompts": [
+      "parrot cichlid",
+      "clownfish"
+    ],
+    "note": "Parrot cichlids in a dark tank.",
+    "showcase": "Species check: \"parrot cichlid\" keeps the cichlids; try \"clownfish\" on the same tank and every fish is rejected as another species (about 2 min).",
+    "demo_seconds": 4,
+    "demo_stride": 2
+  },
+  {
+    "file": "bedroom.mp4",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/notebooks/videos/bedroom.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 6,
+    "suggested_prompts": [
+      "bed",
+      "person"
+    ],
+    "note": "Two object types with occlusion.",
+    "showcase": "Self-correction: the first pass tracks a second, wrong \"bed\"; the object check removes it (about 45 s).",
+    "demo_seconds": 4,
+    "demo_stride": 2
   },
   {
     "file": "koi_red_white_aquarium.mp4",
@@ -21,12 +56,32 @@
     "excerpt_start_s": 0,
     "excerpt_duration_s": 10,
     "suggested_prompts": [
+      "red fish",
       "white fish",
-      "red and white fish",
       "two fish",
       "leftmost fish"
     ],
-    "note": "Two red-and-white koi in an aquarium."
+    "note": "Two red-and-white koi in an aquarium.",
+    "showcase": "Self-correction: frames where a koi was lost are filled in and overlapping masks trimmed (about 50 s).",
+    "demo_seconds": 4,
+    "demo_stride": 2
+  },
+  {
+    "file": "cars.mp4",
+    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
+    "license": "Apache-2.0 repository",
+    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/assets/tracking_car.mp4",
+    "excerpt_start_s": 0,
+    "excerpt_duration_s": 6,
+    "suggested_prompts": [
+      "red car",
+      "white car",
+      "two cars"
+    ],
+    "note": "Highway traffic.",
+    "showcase": "Self-correction: 18 cars are tracked; the colour vote over each whole track keeps only the red one, followed back to the horizon (about 3 min).",
+    "demo_seconds": 6,
+    "demo_stride": 3
   },
   {
     "file": "koi_orange_white_pond.mp4",
@@ -71,19 +126,6 @@
     "note": "Silver/white batfish in a blue-lit aquarium (portrait)."
   },
   {
-    "file": "cars.mp4",
-    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
-    "license": "Apache-2.0 repository",
-    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/assets/tracking_car.mp4",
-    "excerpt_start_s": 0,
-    "excerpt_duration_s": 6,
-    "suggested_prompts": [
-      "two cars",
-      "one white car"
-    ],
-    "note": "Highway traffic."
-  },
-  {
     "file": "zebras.mp4",
     "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
     "license": "Apache-2.0 repository",
@@ -94,29 +136,5 @@
       "two black and white zebras"
     ],
     "note": "Zebras."
-  },
-  {
-    "file": "hippos.mp4",
-    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
-    "license": "Apache-2.0 repository",
-    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/assets/hippopotamus.mp4",
-    "excerpt_start_s": 0,
-    "excerpt_duration_s": 6,
-    "suggested_prompts": [
-      "one hippopotamus"
-    ],
-    "note": "Hippopotamus."
-  },
-  {
-    "file": "bedroom.mp4",
-    "dataset": "Grounded-SAM-2 example assets (https://github.com/IDEA-Research/Grounded-SAM-2)",
-    "license": "Apache-2.0 repository",
-    "url": "https://raw.githubusercontent.com/IDEA-Research/Grounded-SAM-2/main/notebooks/videos/bedroom.mp4",
-    "excerpt_start_s": 0,
-    "excerpt_duration_s": 6,
-    "suggested_prompts": [
-      "one person and one white bed"
-    ],
-    "note": "Two object types with occlusion."
   }
 ]
